@@ -1,0 +1,419 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── CSS Variables / Design Tokens ─── */
+:root {
+  /* Colors */
+  --bg-primary: #0a0b0e;
+  --bg-secondary: #111318;
+  --bg-tertiary: #1a1d24;
+  --bg-panel: #14171f;
+  --bg-hover: #1e2330;
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text-primary: #eaf0fb;
+  --text-secondary: #8b95a8;
+  --text-muted: #505869;
+  --text-accent: #4d9eff;
+
+  /* Chart Colors */
+  --candle-bull: #3d9aff; /* bullish body */
+  --candle-bull-wick: #ffffff;
+  --candle-bear: #ffffff; /* bearish body */
+  --candle-bear-wick: #8b95a8;
+  --candle-bull-fill: rgba(61, 154, 255, 0.15);
+  --candle-bear-fill: rgba(255, 255, 255, 0.08);
+
+  /* Trade Zones */
+  --zone-tp: rgba(61, 154, 255, 0.18);
+  --zone-tp-border: rgba(61, 154, 255, 0.7);
+  --zone-sl: rgba(255, 75, 75, 0.18);
+  --zone-sl-border: rgba(255, 75, 75, 0.7);
+  --zone-entry: rgba(255, 200, 50, 0.5);
+
+  /* Status */
+  --color-profit: #22c55e;
+  --color-loss: #ef4444;
+  --color-open: #f59e0b;
+  --color-buy: #3d9aff;
+  --color-sell: #ff4b4b;
+
+  /* Layout */
+  --header-height: 56px;
+  --sidebar-width: 340px;
+  --chart-bg: #0a0b0e;
+
+  /* Typography */
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Transitions */
+  --transition-fast: 120ms ease;
+  --transition-default: 220ms ease;
+}
+
+/* ─── Reset & Base ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ─── Typography Utilities ─── */
+.text-xs {
+  font-size: 11px;
+}
+.text-sm {
+  font-size: 12px;
+}
+.text-base {
+  font-size: 13px;
+}
+.text-md {
+  font-size: 14px;
+}
+.text-lg {
+  font-size: 16px;
+}
+.text-xl {
+  font-size: 18px;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-semibold {
+  font-weight: 600;
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+.text-muted {
+  color: var(--text-muted);
+}
+.text-accent {
+  color: var(--text-accent);
+}
+
+.text-profit {
+  color: var(--color-profit);
+}
+.text-loss {
+  color: var(--color-loss);
+}
+.text-open {
+  color: var(--color-open);
+}
+.text-buy {
+  color: var(--color-buy);
+}
+.text-sell {
+  color: var(--color-sell);
+}
+
+/* ─── Layout Utilities ─── */
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-xs {
+  gap: 4px;
+}
+.gap-sm {
+  gap: 8px;
+}
+.gap-md {
+  gap: 12px;
+}
+.gap-lg {
+  gap: 16px;
+}
+
+/* ─── Button System ─── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--text-accent);
+  color: #fff;
+  border-color: var(--text-accent);
+}
+.btn-primary:hover {
+  background: #6ab3ff;
+  border-color: #6ab3ff;
+}
+
+.btn-buy {
+  background: rgba(61, 154, 255, 0.15);
+  color: var(--color-buy);
+  border-color: rgba(61, 154, 255, 0.4);
+}
+.btn-buy:hover,
+.btn-buy.active {
+  background: rgba(61, 154, 255, 0.3);
+  border-color: var(--color-buy);
+}
+
+.btn-sell {
+  background: rgba(255, 75, 75, 0.12);
+  color: var(--color-sell);
+  border-color: rgba(255, 75, 75, 0.35);
+}
+.btn-sell:hover,
+.btn-sell.active {
+  background: rgba(255, 75, 75, 0.25);
+  border-color: var(--color-sell);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: var(--border-default);
+}
+.btn-ghost:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.btn-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--color-loss);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: var(--color-loss);
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 11px;
+}
+.btn-lg {
+  padding: 10px 20px;
+  font-size: 13px;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Input System ─── */
+.input {
+  width: 100%;
+  padding: 7px 11px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  transition: border-color var(--transition-fast);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 2px rgba(77, 158, 255, 0.15);
+}
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ─── Label ─── */
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Card / Panel ─── */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+/* ─── Divider ─── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-profit {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--color-profit);
+}
+.badge-loss {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-loss);
+}
+.badge-open {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-open);
+}
+.badge-buy {
+  background: rgba(61, 154, 255, 0.15);
+  color: var(--color-buy);
+}
+.badge-sell {
+  background: rgba(255, 75, 75, 0.15);
+  color: var(--color-sell);
+}
+
+/* ─── Modal Overlay ─── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.15s ease;
+}
+
+.modal-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  min-width: 320px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.18s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Tooltip ─── */
+.chart-tooltip {
+  position: absolute;
+  pointer-events: none;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+  z-index: 100;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Transitions ─── */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.15s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
